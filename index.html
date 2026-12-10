@@ -170,6 +170,16 @@
             background-color: #059669;
         }
 
+        .btn-save-as {
+            background-color: rgba(2, 132, 199, 0.2);
+            border-color: rgba(56, 189, 248, 0.55);
+            color: #7dd3fc;
+        }
+
+        .btn-save-as:hover {
+            background-color: rgba(2, 132, 199, 0.32);
+        }
+
         .btn-myplays {
             color: #7dd3fc;
         }
@@ -224,11 +234,23 @@
             font-size: 12px;
             font-weight: 700;
             color: #ffffff;
-            width: 48%;
+            width: 34%;
             min-width: 0;
         }
 
-        .play-title-input:focus, .preset-select:focus {
+        .play-series-input {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #fdba74;
+            width: 24%;
+            min-width: 0;
+        }
+
+        .play-title-input:focus, .play-series-input:focus, .preset-select:focus {
             border-color: var(--accent-orange);
         }
 
@@ -240,595 +262,124 @@
             font-size: 12px;
             font-weight: 600;
             color: #e2e8f0;
-            width: 52%;
+            width: 42%;
             min-width: 0;
         }
 
-        /* --- Workspace Layout --- */
-        .workspace {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
-        }
-
-        /* --- Global Top Toolbar (Setup Pos, Pen, Colors, Undo, Clear) --- */
-        .tools-panel {
-            background-color: var(--bg-panel);
-            border-bottom: 1px solid var(--border-dark);
-            padding: 6px 8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .global-mode-group {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-
-        .tool-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 9px;
-            padding: 5px 9px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            color: #cbd5e1;
-            white-space: nowrap;
-        }
-
-        .tool-btn svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-        }
-
-        .tool-btn span {
-            font-size: 11px;
-            font-weight: 700;
-        }
-
-        .tool-btn.active {
-            background-color: var(--accent-orange);
-            border-color: #fb923c;
-            color: #ffffff;
-            box-shadow: 0 3px 10px rgba(249, 115, 22, 0.35);
-        }
-
-        .color-group {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-shrink: 0;
-        }
-
-        .color-swatch {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.35);
-            flex-shrink: 0;
-        }
-
-        .color-swatch.active {
-            transform: scale(1.16);
-            box-shadow: 0 0 0 2px var(--bg-panel), 0 0 0 4px var(--accent-orange);
-        }
-
-        .undo-clear-group {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
-        }
-
-        .action-mini-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 5px 8px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #e2e8f0;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .action-mini-btn:hover {
-            background-color: var(--bg-card-hover);
-        }
-
-        .action-mini-btn.danger {
-            color: #fda4af;
-            border-color: rgba(225, 29, 72, 0.45);
-        }
-
-        .desktop-sidebar-extras {
-            display: none;
-        }
-
-        /* --- Court Stage & Full-Bleed Responsive Canvas --- */
-        .court-stage {
-            flex: 1;
-            width: 100%;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--bg-app);
-            padding: 6px 8px 8px;
-            min-height: 270px;
-        }
-
-        .top-overlay-bar {
+        /* --- In-Play Series Switcher Strip --- */
+        .series-switcher-bar {
             width: 100%;
             max-width: 580px;
+            background-color: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            border-radius: 10px;
+            padding: 4px 6px;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
-            margin-bottom: 6px;
-            z-index: 12;
-        }
-
-        .helper-pill {
-            background-color: rgba(15, 23, 42, 0.92);
-            border: 1px solid var(--border-subtle);
-            color: #e2e8f0;
-            font-size: 10.5px;
-            font-weight: 600;
-            padding: 4px 9px;
-            border-radius: 8px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .quick-toggles {
-            display: flex;
             gap: 5px;
-            flex-shrink: 0;
+            z-index: 13;
         }
 
-        .toggle-pill {
-            background-color: rgba(15, 23, 42, 0.92);
+        .series-nav-btn {
+            background-color: var(--bg-card);
             border: 1px solid var(--border-subtle);
-            border-radius: 8px;
+            border-radius: 7px;
             padding: 4px 8px;
             font-size: 11px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .toggle-paths {
-            color: #fbbf24;
-        }
-
-        .court-frame {
-            position: relative;
-            width: 100%;
-            max-width: 580px;
-            aspect-ratio: 520 / 446;
-            min-height: 230px;
-            margin: 0 auto;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-            border: 1px solid var(--border-dark);
-            background-color: #d69b52;
-        }
-
-        #courtCanvas {
-            display: block;
-            width: 100%;
-            height: 100%;
-            touch-action: none;
-        }
-
-        /* Bottom-of-Court Contextual Player Action Bar & Line Fine-Tune Bar */
-        .court-bottom-bar {
-            position: absolute;
-            bottom: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: rgba(15, 23, 42, 0.96);
-            border: 1px solid rgba(249, 115, 22, 0.8);
-            border-radius: 12px;
-            padding: 5px 7px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            z-index: 25;
-            max-width: 97%;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .court-bottom-bar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .player-tag-chip {
-            background-color: rgba(56, 189, 248, 0.18);
-            border: 1px solid rgba(56, 189, 248, 0.5);
-            color: #7dd3fc;
-            border-radius: 7px;
-            padding: 4px 7px;
-            font-size: 11px;
             font-weight: 800;
+            color: #7dd3fc;
             white-space: nowrap;
             flex-shrink: 0;
         }
 
-        .player-tag-chip.def {
-            background-color: rgba(251, 113, 133, 0.18);
-            border-color: rgba(251, 113, 133, 0.5);
-            color: #fda4af;
-        }
-
-        .ctx-action-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 7px;
-            padding: 5px 8px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #f8fafc;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .ctx-action-btn:hover {
+        .series-nav-btn:hover {
             background-color: var(--bg-card-hover);
         }
 
-        .ctx-action-btn.primary {
-            background-color: var(--accent-orange);
-            border-color: #fb923c;
-            color: #ffffff;
-        }
-
-        .ctx-action-btn.pass-accent {
-            border-color: rgba(250, 204, 21, 0.55);
-            color: #fde047;
-        }
-
-        .ctx-action-btn.screen-accent {
-            border-color: rgba(56, 189, 248, 0.55);
-            color: #7dd3fc;
-        }
-
-        .ctx-action-btn.move-accent {
-            border-color: rgba(16, 185, 129, 0.5);
-            color: #6ee7b7;
-        }
-
-        .ctx-action-btn.active-mode {
-            background-color: var(--accent-orange);
-            border-color: #fb923c;
-            color: #ffffff;
-        }
-
-        .edit-type-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 7px;
-            padding: 4px 7px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #e2e8f0;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .edit-type-btn.selected {
-            background-color: var(--accent-orange);
-            border-color: #fb923c;
-            color: #ffffff;
-        }
-
-        .edit-util-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 7px;
-            padding: 4px 7px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #7dd3fc;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .edit-del-btn {
-            background-color: #4c0519;
-            border: 1px solid #be123c;
-            border-radius: 7px;
-            padding: 4px 7px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #fecdd3;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .edit-done-btn {
-            background-color: var(--accent-orange);
-            border-radius: 7px;
-            padding: 4px 9px;
+        .series-status-label {
             font-size: 11px;
             font-weight: 800;
-            color: #ffffff;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        /* Toast Notification */
-        .toast-banner {
-            position: fixed;
-            bottom: 84px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: rgba(15, 23, 42, 0.96);
-            border: 1px solid var(--border-subtle);
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 14px;
-            border-radius: 999px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.22s ease;
-            z-index: 40;
-            white-space: nowrap;
-        }
-
-        .toast-banner.visible {
-            opacity: 1;
-        }
-
-        .toast-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--accent-orange);
-        }
-
-        /* --- Bottom Playback & Step Timeline --- */
-        .timeline-footer {
-            background-color: var(--bg-panel);
-            border-top: 1px solid var(--border-dark);
-            padding: 7px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex-shrink: 0;
-            z-index: 20;
-        }
-
-        .playback-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-        }
-
-        .playback-controls {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .ctrl-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 12px;
-            font-weight: 700;
-            color: #f1f5f9;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .ctrl-btn.play-primary {
-            background-color: var(--accent-orange);
-            border-color: #fb923c;
-            color: #ffffff;
-            padding: 6px 14px;
-            box-shadow: 0 3px 10px rgba(249, 115, 22, 0.3);
-        }
-
-        .ctrl-btn.loop-active {
-            border-color: var(--accent-orange);
-            color: #fb923c;
-            background-color: rgba(249, 115, 22, 0.14);
-        }
-
-        .speed-select {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 6px 7px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #e2e8f0;
-        }
-
-        .steps-row {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .steps-row::-webkit-scrollbar {
-            display: none;
-        }
-
-        .step-tabs-container {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .step-tab {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #cbd5e1;
-            white-space: nowrap;
-        }
-
-        .step-tab.active {
-            background-color: #e2e8f0;
-            border-color: #ffffff;
-            color: #0f172a;
-        }
-
-        .add-step-btn {
-            background-color: rgba(16, 185, 129, 0.18);
-            border: 1px solid rgba(16, 185, 129, 0.55);
-            border-radius: 8px;
-            padding: 5px 10px;
-            font-size: 11px;
-            font-weight: 800;
-            color: #6ee7b7;
-            white-space: nowrap;
-        }
-
-        .del-step-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 5px 8px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #fda4af;
-            white-space: nowrap;
-        }
-
-        /* --- Modals (My Plays, Settings, & Play Card Export) --- */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.78);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-            z-index: 60;
-        }
-
-        .modal-card {
-            background-color: var(--bg-panel);
-            border: 1px solid var(--border-subtle);
-            border-radius: 16px;
-            width: 100%;
-            max-width: 480px;
-            max-height: 85vh;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
-        }
-
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--border-dark);
-            padding-bottom: 10px;
-        }
-
-        .modal-title {
-            font-size: 16px;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .modal-sub {
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
-        .modal-close-btn {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            padding: 5px 9px;
-            font-size: 13px;
-            font-weight: 700;
-            color: #cbd5e1;
-        }
-
-        .saved-list {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            min-height: 110px;
-        }
-
-        .empty-playbook {
+            color: #f8fafc;
             text-align: center;
-            font-size: 12px;
-            color: var(--text-muted);
-            background-color: var(--bg-app);
-            border: 1px dashed var(--border-subtle);
-            border-radius: 12px;
-            padding: 20px 14px;
-            line-height: 1.5;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+            min-width: 0;
         }
 
-        .saved-item {
-            background-color: var(--bg-card);
+        .series-status-label span {
+            color: #fdba74;
+        }
+
+        .series-branch-btn {
+            background-color: rgba(249, 115, 22, 0.2);
+            border: 1px solid rgba(249, 115, 22, 0.6);
+            border-radius: 7px;
+            padding: 4px 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #fdba74;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* --- Series Folder Grouping in My Plays --- */
+        .series-group-card {
+            background-color: var(--bg-app);
             border: 1px solid var(--border-subtle);
             border-radius: 12px;
-            padding: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .series-group-header {
+            background-color: #162033;
+            padding: 8px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 6px;
+            cursor: pointer;
         }
 
-        .saved-item-info {
+        .series-group-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #fdba74;
+            display: flex;
+            align-items: center;
+            gap: 6px;
             min-width: 0;
             flex: 1;
         }
 
-        .saved-item-title {
-            font-size: 13px;
+        .series-count-pill {
+            background-color: rgba(249, 115, 22, 0.2);
+            border: 1px solid rgba(249, 115, 22, 0.45);
+            color: #fdba74;
+            font-size: 10px;
             font-weight: 800;
-            color: #ffffff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            padding: 1px 6px;
+            border-radius: 999px;
+            flex-shrink: 0;
         }
 
-        .saved-item-meta {
-            font-size: 11px;
+        .series-group-body {
+            padding: 7px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .section-divider-label {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             color: var(--text-muted);
             margin-top: 2px;
         }
@@ -1212,7 +763,7 @@
             .court-frame {
                 max-width: 600px;
             }
-            .top-overlay-bar {
+            .top-overlay-bar, .series-switcher-bar {
                 max-width: 600px;
             }
             .timeline-footer {
@@ -1250,6 +801,10 @@
                 <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
                 <span>Save</span>
             </button>
+            <button id="saveAsPlayBtn" class="hdr-btn btn-save-as" title="Save As New Play / Option Copy">
+                <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Save As</span>
+            </button>
             <button id="loadModalBtn" class="hdr-btn btn-myplays" title="Open My Playbook">
                 <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
                 <span>My Plays</span>
@@ -1268,7 +823,8 @@
         </div>
 
         <div class="play-meta-row">
-            <input id="playTitleInput" type="text" value="Horns Flare" aria-label="Play Name" placeholder="Name your play..." class="play-title-input">
+            <input id="playTitleInput" type="text" value="Horns Flare" aria-label="Play Name" placeholder="Play name..." class="play-title-input">
+            <input id="playSeriesInput" type="text" value="" aria-label="Series or Set Name" placeholder="Set (opt)" title="Series / Set name (e.g., Tiger, Horns)" class="play-series-input">
             <select id="presetSelect" aria-label="Choose Saved or Preset Play" class="preset-select"></select>
         </div>
     </header>
@@ -1315,6 +871,14 @@
 
         <!-- Center Half-Court Stage -->
         <main id="canvasWrapper" class="court-stage">
+            <!-- In-Play Series Switcher Bar (Shown automatically when active play belongs to a multi-option series) -->
+            <div id="seriesSwitcherBar" class="series-switcher-bar hidden">
+                <button id="prevSeriesOptionBtn" type="button" class="series-nav-btn" title="Previous Option in Set">&#9664; Prev</button>
+                <div id="seriesStatusLabel" class="series-status-label">Set: Tiger (1 of 3)</div>
+                <button id="branchSeriesOptionBtn" type="button" class="series-branch-btn" title="Save a New Option Copy in This Set">+ Option</button>
+                <button id="nextSeriesOptionBtn" type="button" class="series-nav-btn" title="Next Option in Set">Next &#9654;</button>
+            </div>
+
             <div class="top-overlay-bar">
                 <div id="helperHintPill" class="helper-pill">Tap any player for actions, or drag to set up</div>
                 <div class="quick-toggles">
@@ -1398,6 +962,34 @@
                 <div class="json-row" style="margin-top:2px;">
                     <button id="modalExportPlaybookBtn" type="button" class="action-mini-btn" style="flex:1;color:#6ee7b7;border-color:rgba(16,185,129,0.45);">Export Full Playbook (.json)</button>
                     <button id="modalImportFileBtn" type="button" class="action-mini-btn" style="flex:1;color:#7dd3fc;border-color:rgba(56,189,248,0.45);">Import .json File</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save As / Branch Option Modal -->
+    <div id="saveAsModal" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width:420px;">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title">Save As New Play / Option</div>
+                    <div class="modal-sub">Creates an independent copy without overwriting the original</div>
+                </div>
+                <button id="closeSaveAsModalBtn" type="button" class="modal-close-btn">Cancel</button>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                    <label for="saveAsTitleInput" class="json-label">New Play / Option Name</label>
+                    <input id="saveAsTitleInput" type="text" placeholder="e.g., Tiger - Option 2 (Backdoor)" class="json-input" style="font-size:13px;font-weight:700;padding:8px 10px;">
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                    <label for="saveAsSeriesInput" class="json-label">Series / Set Folder (Optional — groups options together)</label>
+                    <input id="saveAsSeriesInput" type="text" placeholder="e.g., Tiger" class="json-input" style="font-size:13px;font-weight:700;padding:8px 10px;color:#fdba74;">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+                    <button id="cancelSaveAsBtn" type="button" class="seg-btn">Cancel</button>
+                    <button id="confirmSaveAsBtn" type="button" class="seg-btn" style="background-color:#10b981;border-color:#34d399;color:#ffffff;font-weight:800;">Save New Copy</button>
                 </div>
             </div>
         </div>
@@ -1951,6 +1543,8 @@
         const state = {
             playId: null,
             playTitle: 'Horns Flare',
+            playSeries: '',
+            collapsedSeries: {},
             steps: [],
             currentStep: 0,
             globalTool: 'setup',
@@ -1985,6 +1579,55 @@
 
         function cloneData(obj) {
             return JSON.parse(JSON.stringify(obj));
+        }
+
+        // Series / Set Name Normalization & Auto-Detection
+        function normalizeSeriesName(raw) {
+            return String(raw || '').trim().replace(/\s+/g, ' ');
+        }
+
+        function inferSeriesFromName(title) {
+            const clean = String(title || '').trim();
+            if (!clean) return '';
+            // Match common separators: "Tiger - Option 1", "Tiger: Post Feed", "Tiger — Backdoor", "Tiger #2"
+            const sepMatch = clean.match(/^([A-Za-z0-9][A-Za-z0-9 '&]{0,24}?)\s*(?:[-–—:|/]|#)\s*(.+)$/);
+            if (sepMatch && sepMatch[1]) {
+                return normalizeSeriesName(sepMatch[1]);
+            }
+            return '';
+        }
+
+        function getEffectiveSeries(title, explicitSeries) {
+            const explicit = normalizeSeriesName(explicitSeries);
+            if (explicit) return explicit;
+            return inferSeriesFromName(title);
+        }
+
+        function suggestNextOptionMeta() {
+            const currentTitle = (document.getElementById('playTitleInput')?.value || state.playTitle || 'New Play').trim();
+            const explicitSeries = (document.getElementById('playSeriesInput')?.value || state.playSeries || '').trim();
+            const detectedSeries = getEffectiveSeries(currentTitle, explicitSeries) || normalizeSeriesName(currentTitle.replace(/\s*\(Base\)\s*$/i, ''));
+
+            const saved = getSavedPlays();
+            const matchingCount = detectedSeries
+                ? saved.filter(p => getEffectiveSeries(p.title, p.series).toLowerCase() === detectedSeries.toLowerCase()).length
+                : 0;
+
+            const nextNum = Math.max(2, matchingCount + 1);
+            let suggestedTitle = '';
+            const optMatch = currentTitle.match(/^(.*?\bOption\s*)(\d+)(.*)$/i);
+            if (optMatch) {
+                suggestedTitle = `${optMatch[1]}${parseInt(optMatch[2], 10) + 1}${optMatch[3]}`;
+            } else if (detectedSeries) {
+                suggestedTitle = `${detectedSeries} - Option ${nextNum}`;
+            } else {
+                suggestedTitle = `${currentTitle} (Option ${nextNum})`;
+            }
+
+            return {
+                title: suggestedTitle,
+                series: detectedSeries
+            };
         }
 
         function markUnsavedDot() {
@@ -3452,10 +3095,343 @@
                 saved.forEach(play => {
                     const opt = document.createElement('option');
                     opt.value = `saved:${play.id}`;
-                    opt.textContent = play.title;
+                    const ser = getEffectiveSeries(play.title, play.series);
+                    opt.textContent = ser && !play.title.toLowerCase().startsWith(ser.toLowerCase())
+                        ? `[${ser}] ${play.title}`
+                        : play.title;
                     savedGroup.appendChild(opt);
                 });
                 select.appendChild(savedGroup);
+            }
+        }
+
+        function openSavedPlayRecord(play, toastMessage = null) {
+            if (!play) return;
+            if (state.isPlaying) stopPlayback();
+            state.playId = play.id;
+            state.playTitle = play.title || 'Saved Play';
+            state.playSeries = normalizeSeriesName(play.series || '');
+            state.steps = cloneData(play.steps);
+            state.currentStep = 0;
+            state.animProgress = 0;
+            state.undoStack = [];
+            clearPlayerSelection();
+            selectLine(null);
+
+            const titleInput = document.getElementById('playTitleInput');
+            if (titleInput) titleInput.value = state.playTitle;
+            const seriesInput = document.getElementById('playSeriesInput');
+            if (seriesInput) seriesInput.value = state.playSeries;
+            const select = document.getElementById('presetSelect');
+            if (select) select.value = `saved:${play.id}`;
+
+            markSavedDot();
+            updateSeriesSwitcherBar();
+            renderStepTabs();
+            renderCanvas();
+            if (toastMessage) showToast(toastMessage);
+        }
+
+        function updateSeriesSwitcherBar() {
+            const bar = document.getElementById('seriesSwitcherBar');
+            const labelEl = document.getElementById('seriesStatusLabel');
+            if (!bar || !labelEl) return;
+
+            const currentTitle = (document.getElementById('playTitleInput')?.value || state.playTitle || '').trim();
+            const currentSeries = getEffectiveSeries(currentTitle, state.playSeries);
+            if (!currentSeries) {
+                bar.classList.add('hidden');
+                return;
+            }
+
+            const saved = getSavedPlays();
+            const members = saved.filter(p => getEffectiveSeries(p.title, p.series).toLowerCase() === currentSeries.toLowerCase());
+            if (members.length < 2) {
+                bar.classList.add('hidden');
+                return;
+            }
+
+            // Sort oldest-to-newest so Option 1, Option 2, Option 3 step forward naturally
+            const ordered = members.slice().reverse();
+            const idx = state.playId ? ordered.findIndex(p => p.id === state.playId) : -1;
+            const displayPos = idx >= 0 ? `${idx + 1} of ${ordered.length}` : `${ordered.length} options`;
+
+            labelEl.innerHTML = `Set: <span>${currentSeries}</span> (${displayPos})`;
+            bar.classList.remove('hidden');
+        }
+
+        function cycleSeriesOption(delta) {
+            const currentTitle = (document.getElementById('playTitleInput')?.value || state.playTitle || '').trim();
+            const currentSeries = getEffectiveSeries(currentTitle, state.playSeries);
+            if (!currentSeries) return;
+
+            const saved = getSavedPlays();
+            const members = saved
+                .filter(p => getEffectiveSeries(p.title, p.series).toLowerCase() === currentSeries.toLowerCase())
+                .reverse();
+            if (members.length < 2) return;
+
+            const currIdx = state.playId ? members.findIndex(p => p.id === state.playId) : 0;
+            const safeIdx = currIdx >= 0 ? currIdx : 0;
+            const nextIdx = (safeIdx + delta + members.length) % members.length;
+            const targetPlay = members[nextIdx];
+            openSavedPlayRecord(targetPlay, `${targetPlay.title} (${nextIdx + 1}/${members.length})`);
+            playTone(540, 0.05, 'sine');
+        }
+
+        function loadPreset(presetKey) {
+            const preset = PRESETS[presetKey] || PRESETS.horns;
+            if (state.isPlaying) stopPlayback();
+            state.playId = null;
+            state.playTitle = preset.name;
+            state.playSeries = '';
+            state.steps = cloneData(preset.steps);
+            state.currentStep = 0;
+            state.animProgress = 0;
+            state.undoStack = [];
+            state.showDefense = Boolean(state.settings.defaultShowDefense);
+            clearPlayerSelection();
+            selectLine(null);
+
+            const titleInput = document.getElementById('playTitleInput');
+            if (titleInput) titleInput.value = preset.name;
+            const seriesInput = document.getElementById('playSeriesInput');
+            if (seriesInput) seriesInput.value = '';
+            const select = document.getElementById('presetSelect');
+            if (select) select.value = `preset:${presetKey}`;
+
+            markUnsavedDot();
+            updateSeriesSwitcherBar();
+            renderStepTabs();
+            renderCanvas();
+        }
+
+        function persistPlayRecord({ forceNew = false, overrideTitle = null, overrideSeries = null } = {}) {
+            const titleInput = document.getElementById('playTitleInput');
+            const seriesInput = document.getElementById('playSeriesInput');
+            const title = (overrideTitle !== null ? overrideTitle : (titleInput?.value || state.playTitle || 'Untitled Play')).trim() || 'Untitled Play';
+            const rawSeries = overrideSeries !== null ? overrideSeries : (seriesInput?.value || state.playSeries || '');
+            const effectiveSeries = getEffectiveSeries(title, rawSeries);
+
+            state.playTitle = title;
+            state.playSeries = effectiveSeries;
+            if (titleInput) titleInput.value = title;
+            if (seriesInput) seriesInput.value = effectiveSeries;
+
+            const saved = getSavedPlays();
+            const id = (!forceNew && state.playId) ? state.playId : ('play_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5));
+            state.playId = id;
+
+            const record = {
+                id,
+                title,
+                series: effectiveSeries,
+                updatedAt: new Date().toLocaleDateString(),
+                steps: cloneData(state.steps)
+            };
+
+            const existingIdx = saved.findIndex(p => p.id === id);
+            if (!forceNew && existingIdx >= 0) {
+                saved[existingIdx] = record;
+            } else {
+                saved.unshift(record);
+            }
+
+            setSavedPlays(saved);
+            const select = document.getElementById('presetSelect');
+            if (select) select.value = `saved:${id}`;
+
+            markSavedDot();
+            updateSeriesSwitcherBar();
+            playTone(680, 0.08, 'sine');
+            showToast(effectiveSeries ? `Saved "${title}" [${effectiveSeries}]` : `Saved "${title}"`);
+        }
+
+        function saveCurrentPlay() {
+            persistPlayRecord({ forceNew: false });
+        }
+
+        function openSaveAsModal() {
+            if (state.isPlaying) stopPlayback();
+            const suggestion = suggestNextOptionMeta();
+            const titleInp = document.getElementById('saveAsTitleInput');
+            const seriesInp = document.getElementById('saveAsSeriesInput');
+            if (titleInp) titleInp.value = suggestion.title;
+            if (seriesInp) seriesInp.value = suggestion.series;
+            document.getElementById('saveAsModal')?.classList.remove('hidden');
+            setTimeout(() => {
+                if (titleInp) {
+                    titleInp.focus();
+                    titleInp.select();
+                }
+            }, 30);
+        }
+
+        function duplicateSavedPlayAsNewOption(play) {
+            if (!play) return;
+            const baseSeries = getEffectiveSeries(play.title, play.series) || normalizeSeriesName(play.title.replace(/\s*\(Base\)\s*$/i, ''));
+            const saved = getSavedPlays();
+            const count = baseSeries
+                ? saved.filter(p => getEffectiveSeries(p.title, p.series).toLowerCase() === baseSeries.toLowerCase()).length
+                : 0;
+            const nextNum = Math.max(2, count + 1);
+            const newTitle = baseSeries ? `${baseSeries} - Option ${nextNum}` : `${play.title} (Copy)`;
+            const newId = 'play_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+
+            const copyRecord = {
+                id: newId,
+                title: newTitle,
+                series: baseSeries,
+                updatedAt: new Date().toLocaleDateString(),
+                steps: cloneData(play.steps)
+            };
+
+            saved.unshift(copyRecord);
+            setSavedPlays(saved);
+            document.getElementById('playsModal')?.classList.add('hidden');
+            openSavedPlayRecord(copyRecord, `Created "${newTitle}" — ready to edit!`);
+            playTone(640, 0.07, 'sine');
+        }
+
+        function createSavedPlayRowElement(play, showSeriesBadge = false) {
+            const row = document.createElement('div');
+            row.className = 'saved-item';
+
+            const info = document.createElement('div');
+            info.className = 'saved-item-info';
+            const seriesTag = showSeriesBadge && play.series ? ` &bull; <span style="color:#fdba74;">${play.series}</span>` : '';
+            info.innerHTML = `<div class="saved-item-title">${play.title}</div><div class="saved-item-meta">${play.steps.length} Step${play.steps.length === 1 ? '' : 's'} &bull; ${play.updatedAt || 'Saved'}${seriesTag}</div>`;
+
+            const btns = document.createElement('div');
+            btns.className = 'saved-item-btns';
+
+            const loadBtn = document.createElement('button');
+            loadBtn.type = 'button';
+            loadBtn.className = 'action-mini-btn';
+            loadBtn.style.backgroundColor = '#f97316';
+            loadBtn.style.color = '#fff';
+            loadBtn.textContent = 'Open';
+            loadBtn.addEventListener('click', () => {
+                document.getElementById('playsModal')?.classList.add('hidden');
+                openSavedPlayRecord(play, `Opened "${play.title}"`);
+            });
+
+            const dupBtn = document.createElement('button');
+            dupBtn.type = 'button';
+            dupBtn.className = 'action-mini-btn';
+            dupBtn.style.color = '#7dd3fc';
+            dupBtn.style.borderColor = 'rgba(56, 189, 248, 0.45)';
+            dupBtn.title = 'Duplicate as a new option copy';
+            dupBtn.textContent = '+ Option';
+            dupBtn.addEventListener('click', () => duplicateSavedPlayAsNewOption(play));
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'action-mini-btn danger';
+            delBtn.textContent = 'Del';
+            delBtn.addEventListener('click', () => {
+                const updated = getSavedPlays().filter(p => p.id !== play.id);
+                if (state.playId === play.id) {
+                    state.playId = null;
+                    markUnsavedDot();
+                }
+                setSavedPlays(updated);
+                updateSeriesSwitcherBar();
+                renderSavedPlaysModal();
+                showToast('Deleted play');
+            });
+
+            btns.appendChild(loadBtn);
+            btns.appendChild(dupBtn);
+            btns.appendChild(delBtn);
+            row.appendChild(info);
+            row.appendChild(btns);
+            return row;
+        }
+
+        function renderSavedPlaysModal() {
+            const listEl = document.getElementById('savedPlaysList');
+            if (!listEl) return;
+            const saved = getSavedPlays();
+            listEl.innerHTML = '';
+
+            if (saved.length === 0) {
+                listEl.innerHTML = '<div class="empty-playbook">No custom plays saved yet.<br>Build a play on the court and tap <strong>Save</strong> in the top bar!</div>';
+                return;
+            }
+
+            // Group plays by effective series name
+            const seriesBuckets = new Map();
+            const singles = [];
+
+            saved.forEach(play => {
+                const ser = getEffectiveSeries(play.title, play.series);
+                if (ser) {
+                    const key = ser.toLowerCase();
+                    if (!seriesBuckets.has(key)) {
+                        seriesBuckets.set(key, { name: ser, plays: [] });
+                    }
+                    seriesBuckets.get(key).plays.push(play);
+                } else {
+                    singles.push(play);
+                }
+            });
+
+            const multiOptionSeries = [];
+            seriesBuckets.forEach(bucket => {
+                if (bucket.plays.length >= 2 || normalizeSeriesName(bucket.plays[0]?.series)) {
+                    multiOptionSeries.push(bucket);
+                } else {
+                    singles.push(bucket.plays[0]);
+                }
+            });
+
+            multiOptionSeries.forEach(bucket => {
+                const key = bucket.name.toLowerCase();
+                const isCollapsed = Boolean(state.collapsedSeries[key]);
+
+                const groupCard = document.createElement('div');
+                groupCard.className = 'series-group-card';
+
+                const header = document.createElement('div');
+                header.className = 'series-group-header';
+                header.innerHTML = `
+                    <div class="series-group-title">
+                        <span>${isCollapsed ? '&#9654;' : '&#9660;'}</span>
+                        <span>Set: ${bucket.name}</span>
+                        <span class="series-count-pill">${bucket.plays.length} option${bucket.plays.length === 1 ? '' : 's'}</span>
+                    </div>
+                `;
+                header.addEventListener('click', () => {
+                    state.collapsedSeries[key] = !state.collapsedSeries[key];
+                    renderSavedPlaysModal();
+                });
+
+                groupCard.appendChild(header);
+
+                if (!isCollapsed) {
+                    const body = document.createElement('div');
+                    body.className = 'series-group-body';
+                    // Show oldest-to-newest inside a series so Base -> Option 1 -> Option 2 reads top-to-bottom
+                    bucket.plays.slice().reverse().forEach(play => {
+                        body.appendChild(createSavedPlayRowElement(play, false));
+                    });
+                    groupCard.appendChild(body);
+                }
+
+                listEl.appendChild(groupCard);
+            });
+
+            if (singles.length > 0) {
+                if (multiOptionSeries.length > 0) {
+                    const divLabel = document.createElement('div');
+                    divLabel.className = 'section-divider-label';
+                    divLabel.textContent = 'Single Plays';
+                    listEl.appendChild(divLabel);
+                }
+                singles.forEach(play => {
+                    listEl.appendChild(createSavedPlayRowElement(play, false));
+                });
             }
         }
 
@@ -4046,6 +4022,7 @@
                         existing.unshift({
                             id: newId,
                             title: play.title || 'Shared Play',
+                            series: normalizeSeriesName(play.series || inferSeriesFromName(play.title || '')),
                             updatedAt: play.updatedAt || new Date().toLocaleDateString(),
                             steps: play.steps
                         });
@@ -4059,6 +4036,7 @@
                             existing.unshift({
                                 id: 'play_' + Date.now() + '_active',
                                 title: ap.title || 'Shared Play',
+                                series: normalizeSeriesName(ap.series || inferSeriesFromName(ap.title || '')),
                                 updatedAt: new Date().toLocaleDateString(),
                                 steps: ap.steps
                             });
@@ -4078,6 +4056,7 @@
                     }
 
                     setSavedPlays(existing);
+                    updateSeriesSwitcherBar();
                     renderSavedPlaysModal();
                     syncSettingsModalUI();
                     renderCanvas();
@@ -4090,13 +4069,17 @@
                     if (state.isPlaying) stopPlayback();
                     state.playId = null;
                     state.playTitle = parsed.title || 'Imported Play';
+                    state.playSeries = normalizeSeriesName(parsed.series || inferSeriesFromName(state.playTitle));
                     state.steps = parsed.steps;
                     state.currentStep = 0;
                     state.undoStack = [];
                     const titleInput = document.getElementById('playTitleInput');
                     if (titleInput) titleInput.value = state.playTitle;
+                    const seriesInput = document.getElementById('playSeriesInput');
+                    if (seriesInput) seriesInput.value = state.playSeries;
                     clearPlayerSelection();
                     selectLine(null);
+                    updateSeriesSwitcherBar();
                     renderStepTabs();
                     renderCanvas();
                     showToast(`Opened "${state.playTitle}"`);
@@ -4438,8 +4421,66 @@
             document.getElementById('newPlayBtn')?.addEventListener('click', () => {
                 loadPreset('empty');
                 document.getElementById('playTitleInput').value = 'New Play';
+                document.getElementById('playSeriesInput').value = '';
                 state.playTitle = 'New Play';
+                state.playSeries = '';
+                updateSeriesSwitcherBar();
                 showToast('Started blank court');
+            });
+
+            document.getElementById('savePlayBtn')?.addEventListener('click', saveCurrentPlay);
+            document.getElementById('saveAsPlayBtn')?.addEventListener('click', openSaveAsModal);
+
+            document.getElementById('closeSaveAsModalBtn')?.addEventListener('click', () => {
+                document.getElementById('saveAsModal')?.classList.add('hidden');
+            });
+            document.getElementById('cancelSaveAsBtn')?.addEventListener('click', () => {
+                document.getElementById('saveAsModal')?.classList.add('hidden');
+            });
+            document.getElementById('confirmSaveAsBtn')?.addEventListener('click', () => {
+                const newTitle = document.getElementById('saveAsTitleInput')?.value || '';
+                const newSeries = document.getElementById('saveAsSeriesInput')?.value || '';
+                document.getElementById('saveAsModal')?.classList.add('hidden');
+                persistPlayRecord({
+                    forceNew: true,
+                    overrideTitle: newTitle,
+                    overrideSeries: newSeries
+                });
+            });
+
+            document.getElementById('prevSeriesOptionBtn')?.addEventListener('click', () => cycleSeriesOption(-1));
+            document.getElementById('nextSeriesOptionBtn')?.addEventListener('click', () => cycleSeriesOption(1));
+            document.getElementById('branchSeriesOptionBtn')?.addEventListener('click', openSaveAsModal);
+
+            document.getElementById('presetSelect')?.addEventListener('change', (e) => {
+                const val = e.target.value;
+                if (val.startsWith('preset:')) {
+                    loadPreset(val.slice(7));
+                } else if (val.startsWith('saved:')) {
+                    const id = val.slice(6);
+                    const found = getSavedPlays().find(p => p.id === id);
+                    if (found) {
+                        openSavedPlayRecord(found);
+                    }
+                }
+            });
+
+            document.getElementById('playTitleInput')?.addEventListener('input', (e) => {
+                state.playTitle = e.target.value;
+                const inferred = inferSeriesFromName(state.playTitle);
+                const seriesInput = document.getElementById('playSeriesInput');
+                if (inferred && seriesInput && !seriesInput.value.trim()) {
+                    state.playSeries = inferred;
+                    seriesInput.value = inferred;
+                }
+                markUnsavedDot();
+                updateSeriesSwitcherBar();
+            });
+
+            document.getElementById('playSeriesInput')?.addEventListener('input', (e) => {
+                state.playSeries = normalizeSeriesName(e.target.value);
+                markUnsavedDot();
+                updateSeriesSwitcherBar();
             });
 
             document.getElementById('savePlayBtn')?.addEventListener('click', saveCurrentPlay);
@@ -4484,6 +4525,7 @@
                 renderSavedPlaysModal();
                 const exportObj = {
                     title: document.getElementById('playTitleInput')?.value || state.playTitle,
+                    series: normalizeSeriesName(document.getElementById('playSeriesInput')?.value || state.playSeries),
                     steps: state.steps
                 };
                 document.getElementById('jsonField').value = JSON.stringify(exportObj);
