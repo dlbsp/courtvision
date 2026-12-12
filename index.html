@@ -5153,7 +5153,7 @@ function openPlayCardModal() {
             try {
                 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
                     const swCode = [
-                        "const CACHE_NAME = 'courtvision-offline-v4';",
+                        "const CACHE_NAME = 'courtvision-offline-v5';",
                         "self.addEventListener('install', (e) => { self.skipWaiting(); });",
                         "self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });",
                         "self.addEventListener('fetch', (e) => {",
