@@ -1067,6 +1067,110 @@
             color: #f8fafc;
         }
 
+        /* --- Play Card Sheet & Print Controls --- */
+        .card-sheet-controls {
+            background-color: var(--bg-app);
+            border: 1px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .card-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .card-ctrl-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-muted);
+        }
+
+        .card-seg-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-mini-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 7px;
+            padding: 4px 9px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #cbd5e1;
+        }
+
+        .card-mini-btn.active {
+            background-color: var(--accent-orange);
+            border-color: #fb923c;
+            color: #ffffff;
+        }
+
+        .card-mini-btn:disabled {
+            opacity: 0.42;
+            cursor: default;
+        }
+
+        .btn-print-sheet {
+            background-color: #334155;
+            border-color: #64748b;
+            color: #ffffff;
+        }
+
+        #printSheetMount {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: landscape;
+                margin: 0.35in;
+            }
+            html, body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+            body > *:not(#printSheetMount) {
+                display: none !important;
+            }
+            #printSheetMount {
+                display: block !important;
+                width: 100% !important;
+                background: #ffffff !important;
+            }
+            .print-sheet-page {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                page-break-after: always;
+                break-after: page;
+            }
+            .print-sheet-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+            .print-sheet-page img {
+                display: block;
+                max-width: 100%;
+                width: 100%;
+                height: auto;
+                max-height: 92vh;
+                object-fit: contain;
+            }
+        }
+
         /* Full-Screen Clean Card Overlay */
         .fullscreen-card-overlay {
             position: fixed;
@@ -1703,15 +1807,40 @@
     <!-- Hidden File Input for Importing .json Playbook Files -->
     <input id="playbookFileInput" type="file" accept=".json,application/json" class="hidden">
 
-    <!-- Play Card Export Modal -->
+   <!-- Play Card Export Modal -->
     <div id="playCardModal" class="modal-backdrop hidden">
         <div class="modal-card">
             <div class="modal-header">
                 <div>
                     <div class="modal-title">Play Card Export</div>
-                    <div class="modal-sub">Share with teammates or save PNG to photos</div>
+                    <div class="modal-sub">Share with teammates, print a sheet, or save PNG to photos</div>
                 </div>
                 <button id="closeCardModalBtn" class="modal-close-btn">Close</button>
+            </div>
+
+            <div class="card-sheet-controls">
+                <div class="card-controls-row">
+                    <span class="card-ctrl-label">Grid Across</span>
+                    <div class="card-seg-group">
+                        <button type="button" class="card-mini-btn active" data-card-cols="2">2-Across</button>
+                        <button type="button" class="card-mini-btn" data-card-cols="3">3-Across</button>
+                        <button type="button" class="card-mini-btn" data-card-cols="4">4-Across</button>
+                    </div>
+                </div>
+                <div class="card-controls-row">
+                    <span class="card-ctrl-label">Sheet Theme</span>
+                    <div class="card-seg-group">
+                        <button type="button" class="card-mini-btn active" data-card-theme="dark">Dark Card</button>
+                        <button type="button" class="card-mini-btn" data-card-theme="white">White Print Sheet</button>
+                    </div>
+                </div>
+                <div id="cardPageControlRow" class="card-controls-row hidden">
+                    <span id="cardPageIndicator" class="card-ctrl-label">Page 1 of 1</span>
+                    <div class="card-seg-group">
+                        <button id="prevCardPageBtn" type="button" class="card-mini-btn">&lt; Prev</button>
+                        <button id="nextCardPageBtn" type="button" class="card-mini-btn">Next &gt;</button>
+                    </div>
+                </div>
             </div>
 
             <div class="card-preview-wrap">
@@ -1731,13 +1860,17 @@
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
                     <span>Copy Image</span>
                 </button>
-                <button id="fullscreenCardBtn" type="button" class="card-action-btn btn-fullscreen-img">
+                <button id="printSheetBtn" type="button" class="card-action-btn btn-print-sheet">
+                    <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+                    <span>Print Sheet</span>
+                </button>
+                <button id="fullscreenCardBtn" type="button" class="card-action-btn btn-fullscreen-img" style="grid-column: span 2;">
                     <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
                     <span>Full-Screen Card</span>
                 </button>
             </div>
             <div id="cardExportStatus" style="font-size:11.5px; font-weight:600; color:#94a3b8; text-align:center; background-color:#080d1a; border:1px solid #1e293b; border-radius:8px; padding:7px 10px;">
-                Press &amp; hold the card image above to save to Photos, or use <strong>Full-Screen Card</strong> / <strong>Copy Image</strong>.
+                Press &amp; hold the card image above to save to Photos, print directly, or open Full-Screen Card.
             </div>
         </div>
     </div>
@@ -1747,6 +1880,9 @@
         <img id="fullscreenCardImg" alt="Full-Screen Basketball Play Card">
         <div class="fullscreen-card-hint">Press &amp; hold image to save, take a screenshot, or tap to exit</div>
     </div>
+
+    <!-- Dedicated Multi-Page Print Container -->
+    <div id="printSheetMount" aria-hidden="true"></div>
 
     <script>
         /* =========================================================================
@@ -2155,6 +2291,9 @@
         let latestPlayCardDataUrl = '';
         let latestPlayCardBlob = null;
         let latestPlayCardFile = null;
+        let cardSheetCols = 2;
+        let cardSheetTheme = 'dark';
+        let cardSheetPage = 0;
         let audioCtx = null;
         let deferredInstallPrompt = null;
 
@@ -4031,20 +4170,204 @@
         }
 
         // Play Card Export (2x PNG Generator, Share, Download, Copy & Full-Screen View)
-        function generatePlayCardDataUrl() {
-            const title = (document.getElementById('playTitleInput')?.value || state.playTitle || 'Basketball Play').trim();
-            const steps = state.steps;
-            const numSteps = Math.max(1, steps.length);
+       function getCardStepsPerPage(cols) {
+            if (cols >= 4) return 8;
+            if (cols === 3) return 6;
+            return 4;
+        }
 
-            const cols = numSteps === 1 ? 1 : 2;
-            const rows = Math.ceil(numSteps / cols);
-            const baseCardW = cols === 1 ? 680 : 1120;
+        function getCardTotalPages(cols = cardSheetCols) {
+            const totalSteps = Math.max(1, state.steps.length);
+            const perPage = getCardStepsPerPage(cols);
+            return Math.max(1, Math.ceil(totalSteps / perPage));
+        }
+
+        function clampCardSheetPage() {
+            const totalPages = getCardTotalPages(cardSheetCols);
+            if (cardSheetPage < 0) cardSheetPage = 0;
+            if (cardSheetPage >= totalPages) cardSheetPage = totalPages - 1;
+        }
+
+        function getPrintLegibleLineColor(rawColor, isWhiteSheet) {
+            if (!isWhiteSheet) return rawColor || '#ffffff';
+            const norm = String(rawColor || '#ffffff').trim().toLowerCase();
+            if (norm === '#ffffff' || norm === '#fff' || norm === 'white') return '#0f172a';
+            if (norm === '#facc15' || norm === '#fde047' || norm === '#fcd34d') return '#b45309';
+            if (norm === '#38bdf8' || norm === '#7dd3fc') return '#0369a1';
+            if (norm === '#f472b6' || norm === '#f9a8d4') return '#be185d';
+            return rawColor;
+        }
+
+        function drawPrintCourtSurface(c, isWhiteSheet) {
+            if (!isWhiteSheet) {
+                drawCourtSurface(c);
+                return;
+            }
+            c.save();
+            if (state.settings.flipCourt) {
+                c.translate(CW, CH);
+                c.rotate(Math.PI);
+            }
+
+            c.fillStyle = '#f8fafc';
+            c.fillRect(0, 0, CW, CH);
+
+            c.fillStyle = '#ffffff';
+            c.fillRect(COURT_LEFT, COURT_TOP, COURT_RIGHT - COURT_LEFT, COURT_BOTTOM - COURT_TOP);
+
+            c.fillStyle = '#e2e8f0';
+            c.fillRect(KEY_LEFT, COURT_TOP, KEY_RIGHT - KEY_LEFT, FT_LINE_Y - COURT_TOP);
+
+            c.strokeStyle = '#0f172a';
+            c.lineWidth = 2.6;
+            c.lineCap = 'round';
+            c.lineJoin = 'round';
+
+            c.strokeRect(COURT_LEFT, COURT_TOP, COURT_RIGHT - COURT_LEFT, COURT_BOTTOM - COURT_TOP);
+            c.strokeRect(KEY_LEFT, COURT_TOP, KEY_RIGHT - KEY_LEFT, FT_LINE_Y - COURT_TOP);
+
+            c.beginPath();
+            c.arc(COURT_CENTER_X, FT_LINE_Y, FT_CIRCLE_R, 0, Math.PI, false);
+            c.stroke();
+
+            c.save();
+            c.setLineDash([6, 6]);
+            c.beginPath();
+            c.arc(COURT_CENTER_X, FT_LINE_Y, FT_CIRCLE_R, Math.PI, Math.PI * 2, false);
+            c.stroke();
+            c.restore();
+
+            const blockY = COURT_TOP + 7 * PX_PER_FT;
+            const blockH = 1 * PX_PER_FT;
+            c.fillStyle = '#0f172a';
+            c.fillRect(KEY_LEFT - 5, blockY, 5, blockH);
+            c.fillRect(KEY_RIGHT, blockY, 5, blockH);
+
+            [8, 11, 14, 17].forEach(ft => {
+                const yPos = COURT_TOP + ft * PX_PER_FT;
+                c.beginPath();
+                c.moveTo(KEY_LEFT - 5, yPos);
+                c.lineTo(KEY_LEFT, yPos);
+                c.moveTo(KEY_RIGHT, yPos);
+                c.lineTo(KEY_RIGHT + 5, yPos);
+                c.stroke();
+            });
+
+            c.beginPath();
+            c.moveTo(THREE_PT_LEFT_X, COURT_TOP);
+            c.lineTo(THREE_PT_LEFT_X, RIM_CENTER_Y);
+            c.arc(COURT_CENTER_X, RIM_CENTER_Y, THREE_PT_R, Math.PI, 0, true);
+            c.lineTo(THREE_PT_RIGHT_X, COURT_TOP);
+            c.stroke();
+
+            c.beginPath();
+            c.arc(COURT_CENTER_X, RIM_CENTER_Y, 4 * PX_PER_FT, 0, Math.PI, false);
+            c.stroke();
+
+            c.beginPath();
+            c.arc(COURT_CENTER_X, COURT_BOTTOM, FT_CIRCLE_R, Math.PI, Math.PI * 2, false);
+            c.stroke();
+
+            c.strokeStyle = '#0f172a';
+            c.lineWidth = 4;
+            c.beginPath();
+            c.moveTo(COURT_CENTER_X - 26.4, BACKBOARD_Y);
+            c.lineTo(COURT_CENTER_X + 26.4, BACKBOARD_Y);
+            c.stroke();
+
+            c.strokeStyle = '#c2410c';
+            c.lineWidth = 3;
+            c.beginPath();
+            c.moveTo(COURT_CENTER_X, BACKBOARD_Y);
+            c.lineTo(COURT_CENTER_X, RIM_CENTER_Y - 7);
+            c.stroke();
+
+            c.beginPath();
+            c.arc(COURT_CENTER_X, RIM_CENTER_Y, 7.5, 0, Math.PI * 2);
+            c.stroke();
+
+            c.restore();
+        }
+
+        function drawPrintPlayerToken(c, id, logicalPos, isOffense, isWhiteSheet) {
+            if (!isWhiteSheet) {
+                drawPlayerToken(c, id, logicalPos, isOffense, false);
+                return;
+            }
+            const pos = logicalToViewPoint(logicalPos);
+            c.save();
+
+            if (isOffense) {
+                const label = getPlayerDisplayLabel(id);
+                const fontSize = label.length <= 2 ? 12 : (label.length <= 4 ? 9.5 : 8);
+
+                c.fillStyle = '#0369a1';
+                c.strokeStyle = '#0f172a';
+                c.lineWidth = 2.2;
+                c.beginPath();
+                c.arc(pos.x, pos.y, PLAYER_R, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+
+                c.fillStyle = '#ffffff';
+                c.font = `800 ${fontSize}px sans-serif`;
+                c.textAlign = 'center';
+                c.textBaseline = 'middle';
+                c.fillText(label, pos.x, pos.y + 0.5);
+            } else {
+                const defLabel = getPlayerDisplayLabel(id);
+                c.fillStyle = '#ffffff';
+                c.strokeStyle = '#be123c';
+                c.lineWidth = 2.3;
+                c.beginPath();
+                c.arc(pos.x, pos.y, PLAYER_R, 0, Math.PI * 2);
+                c.fill();
+                c.stroke();
+
+                const xOff = 4.6;
+                c.strokeStyle = '#be123c';
+                c.lineWidth = 2.2;
+                c.beginPath();
+                c.moveTo(pos.x - xOff, pos.y - xOff);
+                c.lineTo(pos.x + xOff, pos.y + xOff);
+                c.moveTo(pos.x + xOff, pos.y - xOff);
+                c.lineTo(pos.x - xOff, pos.y + xOff);
+                c.stroke();
+
+                if (defLabel && defLabel !== 'X') {
+                    c.fillStyle = '#0f172a';
+                    c.font = '800 9px sans-serif';
+                    c.textAlign = 'center';
+                    c.textBaseline = 'top';
+                    c.fillText(defLabel, pos.x, pos.y + PLAYER_R + 2);
+                }
+            }
+
+            c.restore();
+        }
+
+        function generatePlayCardDataUrl(pageIndex = cardSheetPage, colsOverride = cardSheetCols, themeOverride = cardSheetTheme) {
+            const title = (document.getElementById('playTitleInput')?.value || state.playTitle || 'Basketball Play').trim();
+            const seriesName = normalizeSeriesName(document.getElementById('playSeriesInput')?.value || state.playSeries || '');
+            const allSteps = state.steps;
+            const cols = Math.max(2, Math.min(4, parseInt(colsOverride, 10) || 2));
+            const perPage = getCardStepsPerPage(cols);
+            const totalPages = getCardTotalPages(cols);
+            const safePage = Math.max(0, Math.min(totalPages - 1, pageIndex));
+
+            const startIdx = safePage * perPage;
+            const pageSteps = allSteps.slice(startIdx, startIdx + perPage);
+            const countOnPage = Math.max(1, pageSteps.length);
+            const rows = Math.ceil(countOnPage / cols);
+            const isWhite = themeOverride === 'white';
+
+            const baseCardW = cols === 2 ? 1120 : (cols === 3 ? 1320 : 1480);
             const headerH = 114;
             const pad = 24;
-            const gap = 20;
+            const gap = cols === 2 ? 20 : 16;
             const cellW = (baseCardW - pad * 2 - gap * (cols - 1)) / cols;
             const cellCourtH = Math.round(cellW * (CH / CW));
-            const cellLabelH = numSteps > 1 ? 30 : 0;
+            const cellLabelH = allSteps.length > 1 ? 28 : 0;
             const baseCardH = headerH + pad + rows * (cellCourtH + cellLabelH) + (rows - 1) * gap + pad;
 
             const maxDim = Math.max(baseCardW, baseCardH);
@@ -4059,37 +4382,39 @@
             const cardW = baseCardW;
             const cardH = baseCardH;
 
-            oc.fillStyle = '#080d1a';
+            oc.fillStyle = isWhite ? '#ffffff' : '#080d1a';
             oc.fillRect(0, 0, cardW, cardH);
 
-            oc.fillStyle = '#0f172a';
+            oc.fillStyle = isWhite ? '#f1f5f9' : '#0f172a';
             oc.fillRect(0, 0, cardW, headerH);
-            oc.fillStyle = '#f97316';
+            oc.fillStyle = isWhite ? '#ea580c' : '#f97316';
             oc.fillRect(0, headerH - 4, cardW, 4);
 
-            oc.fillStyle = '#fb923c';
+            oc.fillStyle = isWhite ? '#c2410c' : '#fb923c';
             oc.font = '800 14px sans-serif';
             oc.textAlign = 'left';
             oc.textBaseline = 'top';
-            oc.fillText('COURTVISION NFHS PLAYBOOK', pad, 18);
+            const topTag = seriesName ? `COURTVISION NFHS PLAYBOOK  •  SET: ${seriesName.toUpperCase()}` : 'COURTVISION NFHS PLAYBOOK';
+            oc.fillText(topTag, pad, 18);
 
-            oc.fillStyle = '#ffffff';
+            oc.fillStyle = isWhite ? '#0f172a' : '#ffffff';
             oc.font = '800 28px sans-serif';
             oc.fillText(title, pad, 40);
 
             const orientText = state.settings.flipCourt ? 'PG VIEW (BASKET BOTTOM)' : 'COURT VIEW (BASKET TOP)';
-            oc.fillStyle = '#94a3b8';
+            const pageTag = totalPages > 1 ? `  •  PAGE ${safePage + 1} OF ${totalPages}` : '';
+            oc.fillStyle = isWhite ? '#475569' : '#94a3b8';
             oc.font = '700 12px sans-serif';
             oc.textAlign = 'right';
-            oc.fillText(orientText, cardW - pad, 20);
+            oc.fillText(`${orientText}${pageTag}`, cardW - pad, 20);
             oc.textAlign = 'left';
 
             const legendY = 82;
             const items = [
-                { label: 'Cut', color: '#ffffff', dash: [] },
-                { label: 'Pass', color: '#ffffff', dash: [6, 5] },
-                { label: 'Dribble', color: '#f97316', dash: [] },
-                { label: 'Screen', color: '#38bdf8', dash: [] }
+                { label: 'Cut', color: isWhite ? '#0f172a' : '#ffffff', dash: [] },
+                { label: 'Pass', color: isWhite ? '#0f172a' : '#ffffff', dash: [6, 5] },
+                { label: 'Dribble', color: isWhite ? '#c2410c' : '#f97316', dash: [] },
+                { label: 'Screen', color: isWhite ? '#0369a1' : '#38bdf8', dash: [] }
             ];
             let lx = pad;
             oc.font = '700 13px sans-serif';
@@ -4104,23 +4429,24 @@
                 oc.stroke();
                 oc.restore();
 
-                oc.fillStyle = '#cbd5e1';
+                oc.fillStyle = isWhite ? '#1e293b' : '#cbd5e1';
                 oc.fillText(it.label, lx + 28, legendY);
                 lx += 28 + oc.measureText(it.label).width + 22;
             });
 
-            steps.forEach((step, idx) => {
-                const r = Math.floor(idx / cols);
-                const col = idx % cols;
+            pageSteps.forEach((step, localIdx) => {
+                const globalStepNum = startIdx + localIdx + 1;
+                const r = Math.floor(localIdx / cols);
+                const col = localIdx % cols;
                 const x0 = pad + col * (cellW + gap);
                 const y0 = headerH + pad + r * (cellCourtH + cellLabelH + gap);
 
-                if (numSteps > 1) {
-                    oc.fillStyle = '#f8fafc';
+                if (allSteps.length > 1) {
+                    oc.fillStyle = isWhite ? '#0f172a' : '#f8fafc';
                     oc.font = '800 15px sans-serif';
                     oc.textAlign = 'left';
                     oc.textBaseline = 'top';
-                    oc.fillText(`STEP ${idx + 1}`, x0 + 4, y0 + 4);
+                    oc.fillText(`STEP ${globalStepNum}`, x0 + 4, y0 + 4);
                 }
 
                 const courtY = y0 + cellLabelH;
@@ -4130,20 +4456,29 @@
                 oc.translate(x0, courtY);
                 oc.scale(scale, scale);
 
-                drawCourtSurface(oc);
+                drawPrintCourtSurface(oc, isWhite);
+
+                if (isWhite) {
+                    oc.strokeStyle = '#94a3b8';
+                    oc.lineWidth = 1.5;
+                    oc.strokeRect(0, 0, CW, CH);
+                }
 
                 step.drawings.forEach(d => {
-                    drawTacticalLine(oc, d, false, 1);
+                    const adjusted = isWhite
+                        ? { ...d, color: getPrintLegibleLineColor(d.color, true) }
+                        : d;
+                    drawTacticalLine(oc, adjusted, false, 1);
                 });
 
                 if (state.showDefense) {
                     DEFENSE_META.forEach(m => {
-                        if (step.players[m.id]) drawPlayerToken(oc, m.id, step.players[m.id], false, false);
+                        if (step.players[m.id]) drawPrintPlayerToken(oc, m.id, step.players[m.id], false, isWhite);
                     });
                 }
 
                 OFFENSE_META.forEach(m => {
-                    if (step.players[m.id]) drawPlayerToken(oc, m.id, step.players[m.id], true, false);
+                    if (step.players[m.id]) drawPrintPlayerToken(oc, m.id, step.players[m.id], true, isWhite);
                 });
 
                 if (step.ballPos) {
@@ -4154,6 +4489,70 @@
             });
 
             return offCanvas;
+        }
+
+        function syncCardSheetControls() {
+            clampCardSheetPage();
+            const totalPages = getCardTotalPages(cardSheetCols);
+
+            document.querySelectorAll('[data-card-cols]').forEach(btn => {
+                const cVal = parseInt(btn.dataset.cardCols, 10);
+                btn.classList.toggle('active', cVal === cardSheetCols);
+            });
+
+            document.querySelectorAll('[data-card-theme]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cardTheme === cardSheetTheme);
+            });
+
+            const pageRow = document.getElementById('cardPageControlRow');
+            const pageLabel = document.getElementById('cardPageIndicator');
+            const prevBtn = document.getElementById('prevCardPageBtn');
+            const nextBtn = document.getElementById('nextCardPageBtn');
+
+            if (pageRow) {
+                pageRow.classList.toggle('hidden', totalPages <= 1);
+            }
+            if (pageLabel) {
+                pageLabel.textContent = `Page ${cardSheetPage + 1} of ${totalPages}`;
+            }
+            if (prevBtn) prevBtn.disabled = cardSheetPage <= 0;
+            if (nextBtn) nextBtn.disabled = cardSheetPage >= totalPages - 1;
+        }
+
+        function refreshPlayCardPreview() {
+            syncCardSheetControls();
+            const exportCanvas = generatePlayCardDataUrl(cardSheetPage, cardSheetCols, cardSheetTheme);
+            buildPrebuiltCardAssets(exportCanvas);
+
+            const previewImg = document.getElementById('playCardPreviewImg');
+            if (previewImg) previewImg.src = latestPlayCardDataUrl;
+            const fsImg = document.getElementById('fullscreenCardImg');
+            if (fsImg) fsImg.src = latestPlayCardDataUrl;
+        }
+
+        function printAllCardSheetPages() {
+            const mount = document.getElementById('printSheetMount');
+            if (!mount) {
+                window.print();
+                return;
+            }
+            const totalPages = getCardTotalPages(cardSheetCols);
+            mount.innerHTML = '';
+
+            for (let p = 0; p < totalPages; p++) {
+                const pageCanvas = generatePlayCardDataUrl(p, cardSheetCols, cardSheetTheme);
+                const pageWrap = document.createElement('div');
+                pageWrap.className = 'print-sheet-page';
+                const img = document.createElement('img');
+                img.src = pageCanvas.toDataURL('image/png');
+                img.alt = `Play Sheet Page ${p + 1}`;
+                pageWrap.appendChild(img);
+                mount.appendChild(pageWrap);
+            }
+
+            setTimeout(() => {
+                window.print();
+            }, 60);
         }
 
         function isSandboxedWebView() {
@@ -4228,24 +4627,15 @@
             }
         }
 
-        function openPlayCardModal() {
+function openPlayCardModal() {
             if (state.isPlaying) stopPlayback();
             clearPlayerSelection();
             selectLine(null);
 
-            const exportCanvas = generatePlayCardDataUrl();
-            buildPrebuiltCardAssets(exportCanvas);
+            cardSheetPage = 0;
+            refreshPlayCardPreview();
 
-            const previewImg = document.getElementById('playCardPreviewImg');
-            if (previewImg) {
-                previewImg.src = latestPlayCardDataUrl;
-            }
-            const fsImg = document.getElementById('fullscreenCardImg');
-            if (fsImg) {
-                fsImg.src = latestPlayCardDataUrl;
-            }
-
-            setCardExportStatus('Press &amp; hold the card image above to save to Photos, or use <strong>Full-Screen Card</strong> / <strong>Copy Image</strong>.', false);
+            setCardExportStatus('Press &amp; hold the card image above to save to Photos, tap <strong>Print Sheet</strong>, or open <strong>Full-Screen Card</strong>.', false);
             document.getElementById('playCardModal').classList.remove('hidden');
         }
 
@@ -5142,6 +5532,33 @@
             document.getElementById('fullscreenCardOverlay')?.addEventListener('click', () => {
                 document.getElementById('fullscreenCardOverlay').classList.add('hidden');
             });
+            
+            document.querySelectorAll('[data-card-cols]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    cardSheetCols = parseInt(btn.dataset.cardCols, 10) || 2;
+                    cardSheetPage = 0;
+                    refreshPlayCardPreview();
+                });
+            });
+
+            document.querySelectorAll('[data-card-theme]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    cardSheetTheme = btn.dataset.cardTheme === 'white' ? 'white' : 'dark';
+                    refreshPlayCardPreview();
+                });
+            });
+
+            document.getElementById('prevCardPageBtn')?.addEventListener('click', () => {
+                cardSheetPage -= 1;
+                refreshPlayCardPreview();
+            });
+
+            document.getElementById('nextCardPageBtn')?.addEventListener('click', () => {
+                cardSheetPage += 1;
+                refreshPlayCardPreview();
+            });
+
+            document.getElementById('printSheetBtn')?.addEventListener('click', printAllCardSheetPages);
 
             // Timeline & Playback Controls
             document.getElementById('playPauseBtn')?.addEventListener('click', () => {
