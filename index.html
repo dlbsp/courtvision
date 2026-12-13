@@ -814,11 +814,11 @@
             border-radius: 16px;
             width: 100%;
             max-width: 480px;
-            max-height: 86dvh;
+            max-height: 88dvh;
             display: flex;
             flex-direction: column;
-            padding: 14px;
-            gap: 12px;
+            padding: 13px;
+            gap: 10px;
             box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78);
         }
 
@@ -827,6 +827,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
+            flex-shrink: 0;
         }
 
         .modal-title {
@@ -847,22 +848,109 @@
             padding: 6px 11px;
             font-size: 12px;
             font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* --- My Plays Browser Controls & Scrollable Frame --- */
+        .plays-toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex-shrink: 0;
+        }
+
+        .plays-search-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .plays-search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .plays-search-input {
+            width: 100%;
+            background-color: var(--bg-app);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 6px 28px 6px 9px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .plays-search-input:focus {
+            border-color: var(--accent-orange);
+        }
+
+        .plays-search-clear {
+            position: absolute;
+            right: 6px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 2px 5px;
+        }
+
+        .plays-search-clear:hover {
+            color: #ffffff;
+        }
+
+        .plays-filter-strip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: thin;
+        }
+
+        .plays-filter-pill {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #cbd5e1;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .plays-filter-pill.active {
+            background-color: rgba(249, 115, 22, 0.22);
+            border-color: #fb923c;
+            color: #fdba74;
         }
 
         .saved-list {
             flex: 1;
+            min-height: 150px;
+            max-height: 46dvh;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            min-height: 110px;
+            gap: 6px;
+            padding: 6px;
+            background-color: rgba(8, 13, 26, 0.55);
+            border: 1px solid var(--border-dark);
+            border-radius: 12px;
+            scrollbar-width: thin;
         }
 
         .empty-playbook {
             text-align: center;
             color: var(--text-muted);
             font-size: 12.5px;
-            padding: 28px 12px;
+            padding: 24px 12px;
             border: 1px dashed var(--border-subtle);
             border-radius: 10px;
             line-height: 1.5;
@@ -871,12 +959,12 @@
         .saved-item {
             background-color: var(--bg-card);
             border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 9px 10px;
+            border-radius: 9px;
+            padding: 7px 9px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 7px;
         }
 
         .saved-item-info {
@@ -885,7 +973,7 @@
         }
 
         .saved-item-title {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 800;
             color: #ffffff;
             white-space: nowrap;
@@ -894,24 +982,28 @@
         }
 
         .saved-item-meta {
-            font-size: 11px;
+            font-size: 10.5px;
             color: var(--text-muted);
-            margin-top: 2px;
+            margin-top: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         /* --- Series Folder Grouping in My Plays --- */
         .series-group-card {
             background-color: var(--bg-app);
             border: 1px solid var(--border-subtle);
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            flex-shrink: 0;
         }
 
         .series-group-header {
             background-color: #162033;
-            padding: 8px 10px;
+            padding: 7px 9px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -920,7 +1012,7 @@
         }
 
         .series-group-title {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
             color: #fdba74;
             display: flex;
@@ -928,6 +1020,12 @@
             gap: 6px;
             min-width: 0;
             flex: 1;
+        }
+
+        .series-group-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .series-count-pill {
@@ -942,34 +1040,41 @@
         }
 
         .series-group-body {
-            padding: 7px;
+            padding: 6px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         .section-divider-label {
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--text-muted);
             margin-top: 2px;
+            padding: 0 2px;
         }
 
         .saved-item-btns {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             flex-shrink: 0;
+        }
+
+        .saved-item-btns .action-mini-btn {
+            padding: 4px 7px;
+            font-size: 10.5px;
         }
 
         .json-box {
             border-top: 1px solid var(--border-dark);
-            padding-top: 10px;
+            padding-top: 8px;
             display: flex;
             flex-direction: column;
             gap: 6px;
+            flex-shrink: 0;
         }
 
         .json-label {
@@ -1623,9 +1728,20 @@
             <div class="modal-header">
                 <div>
                     <div class="modal-title">My Plays</div>
-                    <div class="modal-sub">Open, duplicate into options, delete, or share saved plays</div>
+                    <div class="modal-sub">Search sets or plays, duplicate options, or share</div>
                 </div>
                 <button id="closeModalBtn" class="modal-close-btn">Close</button>
+            </div>
+
+            <div class="plays-toolbar">
+                <div class="plays-search-row">
+                    <div class="plays-search-wrap">
+                        <input id="playsSearchInput" type="search" placeholder="Search plays or sets..." aria-label="Search saved plays or sets" class="plays-search-input">
+                        <button id="clearPlaysSearchBtn" type="button" class="plays-search-clear hidden" title="Clear search">✕</button>
+                    </div>
+                    <button id="toggleAllSeriesBtn" type="button" class="action-mini-btn hidden" title="Expand or collapse all sets">Collapse Sets</button>
+                </div>
+                <div id="playsFilterStrip" class="plays-filter-strip" aria-label="Filter by set"></div>
             </div>
 
             <div id="savedPlaysList" class="saved-list"></div>
@@ -1807,7 +1923,7 @@
     <!-- Hidden File Input for Importing .json Playbook Files -->
     <input id="playbookFileInput" type="file" accept=".json,application/json" class="hidden">
 
-   <!-- Play Card Export Modal -->
+    <!-- Play Card Export Modal -->
     <div id="playCardModal" class="modal-backdrop hidden">
         <div class="modal-card">
             <div class="modal-header">
@@ -1865,7 +1981,7 @@
                     <span>Print Sheet</span>
                 </button>
                 <button id="fullscreenCardBtn" type="button" class="card-action-btn btn-fullscreen-img" style="grid-column: span 2;">
-                    <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                    <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
                     <span>Full-Screen Card</span>
                 </button>
             </div>
@@ -2262,6 +2378,9 @@
             playTitle: 'Horns Flare',
             playSeries: '',
             collapsedSeries: {},
+            seriesCollapseInitialized: false,
+            playsSearchQuery: '',
+            playsActiveFilter: 'all',
             steps: [],
             currentStep: 0,
             globalTool: 'setup',
@@ -3972,6 +4091,7 @@
                 saved.unshift(record);
             }
 
+            state.seriesCollapseInitialized = false;
             setSavedPlays(saved);
             const select = document.getElementById('presetSelect');
             if (select) select.value = `saved:${id}`;
@@ -4022,6 +4142,7 @@
             };
 
             saved.unshift(copyRecord);
+            state.seriesCollapseInitialized = false;
             setSavedPlays(saved);
             document.getElementById('playsModal')?.classList.add('hidden');
             openSavedPlayRecord(copyRecord, `Created "${newTitle}" — ready to edit!`);
@@ -4034,7 +4155,8 @@
 
             const info = document.createElement('div');
             info.className = 'saved-item-info';
-            const seriesTag = showSeriesBadge && play.series ? ` &bull; <span style="color:#fdba74;">${play.series}</span>` : '';
+            const seriesLabel = getEffectiveSeries(play.title, play.series);
+            const seriesTag = showSeriesBadge && seriesLabel ? ` &bull; <span style="color:#fdba74;">${seriesLabel}</span>` : '';
             info.innerHTML = `<div class="saved-item-title">${play.title}</div><div class="saved-item-meta">${play.steps.length} Step${play.steps.length === 1 ? '' : 's'} &bull; ${play.updatedAt || 'Saved'}${seriesTag}</div>`;
 
             const btns = document.createElement('div');
@@ -4057,7 +4179,7 @@
             dupBtn.style.color = '#7dd3fc';
             dupBtn.style.borderColor = 'rgba(56, 189, 248, 0.45)';
             dupBtn.title = 'Duplicate as a new option copy';
-            dupBtn.textContent = '+ Option';
+            dupBtn.textContent = '+ Opt';
             dupBtn.addEventListener('click', () => duplicateSavedPlayAsNewOption(play));
 
             const delBtn = document.createElement('button');
@@ -4070,6 +4192,7 @@
                     state.playId = null;
                     markUnsavedDot();
                 }
+                state.seriesCollapseInitialized = false;
                 setSavedPlays(updated);
                 updateSeriesSwitcherBar();
                 renderSavedPlaysModal();
@@ -4084,27 +4207,16 @@
             return row;
         }
 
-        function renderSavedPlaysModal() {
-            const listEl = document.getElementById('savedPlaysList');
-            if (!listEl) return;
-            const saved = getSavedPlays();
-            listEl.innerHTML = '';
-
-            if (saved.length === 0) {
-                listEl.innerHTML = '<div class="empty-playbook">No custom plays saved yet.<br>Build a play on the court and tap <strong>Save</strong> in the top bar!</div>';
-                return;
-            }
-
-            // Group plays by effective series name
+        function buildSeriesBuckets(savedList) {
             const seriesBuckets = new Map();
             const singles = [];
 
-            saved.forEach(play => {
+            savedList.forEach(play => {
                 const ser = getEffectiveSeries(play.title, play.series);
                 if (ser) {
                     const key = ser.toLowerCase();
                     if (!seriesBuckets.has(key)) {
-                        seriesBuckets.set(key, { name: ser, plays: [] });
+                        seriesBuckets.set(key, { key, name: ser, plays: [] });
                     }
                     seriesBuckets.get(key).plays.push(play);
                 } else {
@@ -4114,16 +4226,130 @@
 
             const multiOptionSeries = [];
             seriesBuckets.forEach(bucket => {
-                if (bucket.plays.length >= 2 || normalizeSeriesName(bucket.plays[0]?.series)) {
+                if (bucket.plays.length >= 2) {
                     multiOptionSeries.push(bucket);
                 } else {
                     singles.push(bucket.plays[0]);
                 }
             });
 
+            return { multiOptionSeries, singles };
+        }
+
+        function ensureDefaultSeriesCollapse(multiOptionSeries) {
+            if (state.seriesCollapseInitialized) return;
+            state.seriesCollapseInitialized = true;
+            const shouldCollapseByDefault = multiOptionSeries.length > 2;
+            const activeSerKey = getEffectiveSeries(state.playTitle, state.playSeries).toLowerCase();
+
             multiOptionSeries.forEach(bucket => {
-                const key = bucket.name.toLowerCase();
-                const isCollapsed = Boolean(state.collapsedSeries[key]);
+                if (shouldCollapseByDefault) {
+                    state.collapsedSeries[bucket.key] = bucket.key !== activeSerKey;
+                } else if (typeof state.collapsedSeries[bucket.key] !== 'boolean') {
+                    state.collapsedSeries[bucket.key] = false;
+                }
+            });
+        }
+
+        function renderPlaysFilterStrip(multiOptionSeries, hasSingles) {
+            const strip = document.getElementById('playsFilterStrip');
+            if (!strip) return;
+            strip.innerHTML = '';
+
+            const pills = [{ id: 'all', label: 'All' }];
+            multiOptionSeries.forEach(bucket => {
+                pills.push({
+                    id: `set:${bucket.key}`,
+                    label: `${bucket.name} (${bucket.plays.length})`
+                });
+            });
+            if (hasSingles) {
+                pills.push({ id: 'singles', label: 'Single Plays' });
+            }
+
+            const validIds = new Set(pills.map(p => p.id));
+            if (!validIds.has(state.playsActiveFilter)) {
+                state.playsActiveFilter = 'all';
+            }
+
+            if (pills.length <= 1) {
+                strip.classList.add('hidden');
+                return;
+            }
+
+            strip.classList.remove('hidden');
+            pills.forEach(pill => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `plays-filter-pill ${state.playsActiveFilter === pill.id ? 'active' : ''}`;
+                btn.textContent = pill.label;
+                btn.addEventListener('click', () => {
+                    state.playsActiveFilter = pill.id;
+                    renderSavedPlaysModal();
+                });
+                strip.appendChild(btn);
+            });
+        }
+
+        function renderSavedPlaysModal() {
+            const listEl = document.getElementById('savedPlaysList');
+            const searchInput = document.getElementById('playsSearchInput');
+            const clearSearchBtn = document.getElementById('clearPlaysSearchBtn');
+            const toggleAllBtn = document.getElementById('toggleAllSeriesBtn');
+            if (!listEl) return;
+
+            const saved = getSavedPlays();
+            listEl.innerHTML = '';
+
+            const query = String(state.playsSearchQuery || '').trim().toLowerCase();
+            if (clearSearchBtn) {
+                clearSearchBtn.classList.toggle('hidden', query.length === 0);
+            }
+            if (searchInput && searchInput.value !== state.playsSearchQuery) {
+                searchInput.value = state.playsSearchQuery;
+            }
+
+            if (saved.length === 0) {
+                renderPlaysFilterStrip([], false);
+                if (toggleAllBtn) toggleAllBtn.classList.add('hidden');
+                listEl.innerHTML = '<div class="empty-playbook">No custom plays saved yet.<br>Build a play on the court and tap <strong>Save</strong> in the top bar!</div>';
+                return;
+            }
+
+            const { multiOptionSeries, singles } = buildSeriesBuckets(saved);
+            ensureDefaultSeriesCollapse(multiOptionSeries);
+            renderPlaysFilterStrip(multiOptionSeries, singles.length > 0);
+
+            if (toggleAllBtn) {
+                toggleAllBtn.classList.toggle('hidden', multiOptionSeries.length === 0);
+                const anyExpanded = multiOptionSeries.some(b => !state.collapsedSeries[b.key]);
+                toggleAllBtn.textContent = anyExpanded ? 'Collapse Sets' : 'Expand Sets';
+            }
+
+            const matchesSearch = (play, setName = '') => {
+                if (!query) return true;
+                const hayTitle = String(play.title || '').toLowerCase();
+                const haySet = String(setName || getEffectiveSeries(play.title, play.series) || '').toLowerCase();
+                return hayTitle.includes(query) || haySet.includes(query);
+            };
+
+            let renderedAny = false;
+
+            multiOptionSeries.forEach(bucket => {
+                const filterKey = `set:${bucket.key}`;
+                if (state.playsActiveFilter !== 'all' && state.playsActiveFilter !== filterKey) {
+                    return;
+                }
+
+                const setNameMatch = query && bucket.name.toLowerCase().includes(query);
+                const matchingPlays = setNameMatch
+                    ? bucket.plays
+                    : bucket.plays.filter(p => matchesSearch(p, bucket.name));
+
+                if (matchingPlays.length === 0) return;
+                renderedAny = true;
+
+                const isCollapsed = query ? false : Boolean(state.collapsedSeries[bucket.key]);
 
                 const groupCard = document.createElement('div');
                 groupCard.className = 'series-group-card';
@@ -4133,12 +4359,12 @@
                 header.innerHTML = `
                     <div class="series-group-title">
                         <span>${isCollapsed ? '&#9654;' : '&#9660;'}</span>
-                        <span>Set: ${bucket.name}</span>
+                        <span class="series-group-name">Set: ${bucket.name}</span>
                         <span class="series-count-pill">${bucket.plays.length} option${bucket.plays.length === 1 ? '' : 's'}</span>
                     </div>
                 `;
                 header.addEventListener('click', () => {
-                    state.collapsedSeries[key] = !state.collapsedSeries[key];
+                    state.collapsedSeries[bucket.key] = !state.collapsedSeries[bucket.key];
                     renderSavedPlaysModal();
                 });
 
@@ -4147,7 +4373,7 @@
                 if (!isCollapsed) {
                     const body = document.createElement('div');
                     body.className = 'series-group-body';
-                    bucket.plays.slice().reverse().forEach(play => {
+                    matchingPlays.slice().reverse().forEach(play => {
                         body.appendChild(createSavedPlayRowElement(play, false));
                     });
                     groupCard.appendChild(body);
@@ -4156,21 +4382,29 @@
                 listEl.appendChild(groupCard);
             });
 
-            if (singles.length > 0) {
-                if (multiOptionSeries.length > 0) {
-                    const divLabel = document.createElement('div');
-                    divLabel.className = 'section-divider-label';
-                    divLabel.textContent = 'Single Plays';
-                    listEl.appendChild(divLabel);
+            if (state.playsActiveFilter === 'all' || state.playsActiveFilter === 'singles') {
+                const matchingSingles = singles.filter(p => matchesSearch(p, ''));
+                if (matchingSingles.length > 0) {
+                    renderedAny = true;
+                    if (state.playsActiveFilter === 'all' && multiOptionSeries.length > 0) {
+                        const divLabel = document.createElement('div');
+                        divLabel.className = 'section-divider-label';
+                        divLabel.textContent = 'Single Plays';
+                        listEl.appendChild(divLabel);
+                    }
+                    matchingSingles.forEach(play => {
+                        listEl.appendChild(createSavedPlayRowElement(play, false));
+                    });
                 }
-                singles.forEach(play => {
-                    listEl.appendChild(createSavedPlayRowElement(play, false));
-                });
+            }
+
+            if (!renderedAny) {
+                listEl.innerHTML = '<div class="empty-playbook">No matching plays found.<br>Try another search word or switch set filters.</div>';
             }
         }
 
         // Play Card Export (2x PNG Generator, Share, Download, Copy & Full-Screen View)
-       function getCardStepsPerPage(cols) {
+        function getCardStepsPerPage(cols) {
             if (cols >= 4) return 8;
             if (cols === 3) return 6;
             return 4;
@@ -4627,7 +4861,7 @@
             }
         }
 
-function openPlayCardModal() {
+        function openPlayCardModal() {
             if (state.isPlaying) stopPlayback();
             clearPlayerSelection();
             selectLine(null);
@@ -4926,6 +5160,7 @@ function openPlayCardModal() {
                         saveSettingsToStorage();
                     }
 
+                    state.seriesCollapseInitialized = false;
                     setSavedPlays(existing);
                     updateSeriesSwitcherBar();
                     renderSavedPlaysModal();
@@ -5388,6 +5623,30 @@ function openPlayCardModal() {
                 document.getElementById('playsModal').classList.add('hidden');
             });
 
+            document.getElementById('playsSearchInput')?.addEventListener('input', (e) => {
+                state.playsSearchQuery = e.target.value || '';
+                renderSavedPlaysModal();
+            });
+
+            document.getElementById('clearPlaysSearchBtn')?.addEventListener('click', () => {
+                state.playsSearchQuery = '';
+                const inp = document.getElementById('playsSearchInput');
+                if (inp) inp.value = '';
+                renderSavedPlaysModal();
+                inp?.focus();
+            });
+
+            document.getElementById('toggleAllSeriesBtn')?.addEventListener('click', () => {
+                const { multiOptionSeries } = buildSeriesBuckets(getSavedPlays());
+                if (multiOptionSeries.length === 0) return;
+                const anyExpanded = multiOptionSeries.some(b => !state.collapsedSeries[b.key]);
+                multiOptionSeries.forEach(b => {
+                    state.collapsedSeries[b.key] = anyExpanded;
+                });
+                state.seriesCollapseInitialized = true;
+                renderSavedPlaysModal();
+            });
+
             document.getElementById('copyJsonBtn')?.addEventListener('click', () => {
                 const field = document.getElementById('jsonField');
                 if (!field) return;
@@ -5532,35 +5791,45 @@ function openPlayCardModal() {
             document.getElementById('fullscreenCardOverlay')?.addEventListener('click', () => {
                 document.getElementById('fullscreenCardOverlay').classList.add('hidden');
             });
-            
+
             document.querySelectorAll('[data-card-cols]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    cardSheetCols = parseInt(btn.dataset.cardCols, 10) || 2;
-                    cardSheetPage = 0;
+                    const nextCols = parseInt(btn.dataset.cardCols, 10) || 2;
+                    if (nextCols === cardSheetCols) return;
+                    const firstStepOnCurrentPage = cardSheetPage * getCardStepsPerPage(cardSheetCols);
+                    cardSheetCols = nextCols;
+                    cardSheetPage = Math.floor(firstStepOnCurrentPage / getCardStepsPerPage(cardSheetCols));
                     refreshPlayCardPreview();
                 });
             });
 
             document.querySelectorAll('[data-card-theme]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    cardSheetTheme = btn.dataset.cardTheme === 'white' ? 'white' : 'dark';
+                    const nextTheme = btn.dataset.cardTheme === 'white' ? 'white' : 'dark';
+                    if (nextTheme === cardSheetTheme) return;
+                    cardSheetTheme = nextTheme;
                     refreshPlayCardPreview();
                 });
             });
 
             document.getElementById('prevCardPageBtn')?.addEventListener('click', () => {
-                cardSheetPage -= 1;
-                refreshPlayCardPreview();
+                if (cardSheetPage > 0) {
+                    cardSheetPage -= 1;
+                    refreshPlayCardPreview();
+                }
             });
 
             document.getElementById('nextCardPageBtn')?.addEventListener('click', () => {
-                cardSheetPage += 1;
-                refreshPlayCardPreview();
+                const maxPage = getCardTotalPages(cardSheetCols) - 1;
+                if (cardSheetPage < maxPage) {
+                    cardSheetPage += 1;
+                    refreshPlayCardPreview();
+                }
             });
 
             document.getElementById('printSheetBtn')?.addEventListener('click', printAllCardSheetPages);
 
-            // Timeline & Playback Controls
+            // Playback & Step Timeline Listeners
             document.getElementById('playPauseBtn')?.addEventListener('click', () => {
                 if (state.isPlaying) stopPlayback();
                 else startPlayback();
@@ -5568,27 +5837,32 @@ function openPlayCardModal() {
 
             document.getElementById('prevStepBtn')?.addEventListener('click', () => {
                 if (state.isPlaying) stopPlayback();
-                state.currentStep = Math.max(0, state.currentStep - 1);
-                state.animProgress = 0;
-                clearPlayerSelection();
-                selectLine(null);
-                renderStepTabs();
-                renderCanvas();
+                if (state.currentStep > 0) {
+                    state.currentStep -= 1;
+                    state.animProgress = 0;
+                    clearPlayerSelection();
+                    selectLine(null);
+                    renderStepTabs();
+                    renderCanvas();
+                }
             });
 
             document.getElementById('nextStepBtn')?.addEventListener('click', () => {
                 if (state.isPlaying) stopPlayback();
-                state.currentStep = Math.min(state.steps.length - 1, state.currentStep + 1);
-                state.animProgress = 0;
-                clearPlayerSelection();
-                selectLine(null);
-                renderStepTabs();
-                renderCanvas();
+                if (state.currentStep < state.steps.length - 1) {
+                    state.currentStep += 1;
+                    state.animProgress = 0;
+                    clearPlayerSelection();
+                    selectLine(null);
+                    renderStepTabs();
+                    renderCanvas();
+                }
             });
 
             document.getElementById('loopToggleBtn')?.addEventListener('click', (e) => {
                 state.loop = !state.loop;
                 e.currentTarget.classList.toggle('loop-active', state.loop);
+                showToast(state.loop ? 'Playback loop ON' : 'Playback loop OFF');
             });
 
             document.getElementById('speedSelect')?.addEventListener('change', (e) => {
@@ -5598,7 +5872,7 @@ function openPlayCardModal() {
             document.getElementById('addStepBtn')?.addEventListener('click', addNewStep);
             document.getElementById('deleteStepBtn')?.addEventListener('click', deleteCurrentStep);
 
-            // Run isolated PWA manifest/icon/service-worker registration AFTER core UI & canvas are live
+            // Isolated PWA setup AFTER core app initialization
             setupPwaSupport();
         }
 
