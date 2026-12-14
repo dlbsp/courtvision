@@ -1,60 +1,79 @@
-# CourtVision — NFHS Half-Court Play Designer
+# 🏀 CourtVision — Interactive Basketball Playbook & Whiteboard
 
-**CourtVision** is a mobile-first, installable Progressive Web App (PWA) built for youth basketball coaching. It uses a **Tap-Player-First** workflow so coaches can sketch, animate, organize, and share half-court plays quickly from a phone, tablet, or desktop browser.
-
-- **Live App:** `https://dlbsp.github.io/courtvision/`
-- **Format:** Single-file HTML, CSS, and JavaScript application (`index.html`) with inline PWA manifest, dynamically generated PNG icons, and offline service worker support.
+**CourtVision** is a lightweight, zero-dependency, browser-based basketball coaching whiteboard and animated playbook designer built inside a single HTML file. Draw plays, choreograph multi-step player movements and ball passes, group plays into series/sets, and export clean, print-ready play cards—all offline in your browser.
 
 ---
 
-## Core Coaching Features
+## ✨ Key Features
 
-- **Proportional NFHS Court & Orientation Control:** Renders a proportional high-school half-court with out-of-bounds inbound aprons and supports flipping the basket orientation (Top/Bottom) and toggling defensive players or court elements in **Settings (⚙️)**.
-- **Tap-Player-First Play Building:**
-  - **Setup Pos:** Drag offensive players (and out-of-bounds inbounders) into starting alignments.
-  - **Action Paths:** Tap a player to choose actions (such as Dribble, Pass, Cut, Move, or Screen), tap a destination, and bend quadratic Bezier curve handles to shape paths cleanly.
-  - **Multi-Step Timeline:** Add or delete steps, step forward/backward (`<` / `>`), play/pause animations, loop sequences, and adjust playback speed (`1.0x`, etc.).
-  - **Undo / Clear & Path Toggle:** Quickly step back edits, clear a play, or toggle path visibility.
-- **Play Options, "Save As," and "Set" Grouping:**
-  - **Save vs. Save As:** **Save** updates the active play; **Save As** (or **+ Option** in **My Plays**) clones the play so you can keep a base alignment/option intact while branching read-and-react options (e.g., *Tiger - Option 1*, *Tiger - Option 2*).
-  - **Series / Set Organization:** Tag plays with a **Set** name (or use shared naming prefixes) to group related options together inside **My Plays**.
-  - **In-Play Series Switcher:** Flip directly between plays in the same set without going back to the play list.
-- **Play Cards & Playbook Sharing:**
-  - **Card Export:** Export a play diagram as a PNG image for quick sharing with coaches, players, or parents.
-  - **Export / Import Playbook:** Export your saved playbook as a `.json` file or copyable text code, and import playbooks on another device.
+* **Interactive Half-Court & Full-Court Canvas**
+  * Instant toggle between **Half Court** and **Full Court** views with realistic NCAA/FIBA-style markings, restricted area arcs, 3-point lines, and bench overlays.
+  * Smooth drag-and-drop positioning for **5 Offense Players**, **5 Defense Players**, and the **Basketball**.
+  * **Customizable Player Labels & Roster (`Settings`):** Switch offensive player tokens between **Numbers (`1–5`)**, **Positions (`PG–C`)**, or a **Custom Roster** (e.g., player names or jersey numbers), plus toggle generic `X` vs. numbered `X1–X5` defender labels.
 
----
+* **Multi-Step Play Choreography & Animation**
+  * Break any play down into sequential **Steps** (e.g., *1. Entry Pass → 2. Pin Down → 3. Corner Skip*).
+  * Add per-step coaching notes that display dynamically during playback.
+  * Smooth animated playback with **Play / Pause**, **Step Forward / Back**, **Loop**, and adjustable **Animation Speed** (`0.5x` to `2.0x`).
 
-## Installing on Phones & Computers
+* **Tactical Drawing Tools**
+  * **Select / Move:** Reposition players and the ball per step.
+  * **Cut / Run:** Solid directional movement arrows.
+  * **Dribble:** Wavy dribble-drive paths.
+  * **Pass:** Dashed pass trajectories.
+  * **Screen:** Perpendicular screen/pick bars.
+  * **Zone / Highlight:** Shaded tactical regions.
+  * **Freehand & Text Callouts:** Annotate reads, options, and spacing cues directly on the floor, with full **Undo**, **Clear Drawings**, and **Flip Horizontal** mirror support.
 
-### iPhone / iPad (Safari)
-1. Open `https://dlbsp.github.io/courtvision/` in **Safari**.
-2. Tap the **Share** button (square with an up arrow).
-3. Tap **Add to Home Screen**, then tap **Add**.
+* **Playbook Management & Series Grouping (`My Plays`)**
+  * **Save & Save As:** Save edits directly to the active play or duplicate variations using **Save As** (e.g., *"Horns Flare"* → *"Horns Flare - Backdoor Counter"*).
+  * **Series / Set Organization:** Group related plays into collapsible sets (e.g., *Horns Series*, *BLOB*, *Zone Offense*).
+  * **Search & Filter:** Quickly find plays using the live search bar, set filter pills, and **Collapse/Expand Sets** toggle.
+  * **In-Play Series Switcher:** Jump seamlessly between variations within the same series right from the main workspace header without opening the modal.
 
-### Android (Chrome)
-1. Open `https://dlbsp.github.io/courtvision/` in **Chrome**.
-2. Tap the **⋮** menu (or open **Settings (⚙️)** inside the app and tap **Install App Now**).
-3. Select **Install app** or **Add to Home screen**.
+* **Print-Ready Play Cards & Play Sheets (`Card`)**
+  * Generate multi-step visual play sheets with step diagrams, movement vectors, and coaching notes.
+  * Choose **2-Across, 3-Across, or 4-Across** step layouts.
+  * Toggle between **Dark Card** (screen/social sharing) and **White Print Sheet** (ink-saving black-and-white court lines).
+  * Download as a high-resolution **PNG image** or use **Print Sheet** to print clean, multi-page play packets directly from your browser.
 
-### Desktop (Chrome / Edge)
-1. Open `https://dlbsp.github.io/courtvision/`.
-2. Click the **Install** icon in the address bar (or use the browser menu to install/create a shortcut).
-
----
-
-## How Data & Updates Work
-
-- **Local Device Storage (`localStorage`):** Saved plays, sets, and settings are stored locally in each user's browser on their own device. Players or teammates experimenting on their own devices will not overwrite your master playbook.
-- **Distributing Plays to the Team:** Create and refine your plays, export the playbook from **Settings (⚙️)** or **My Plays**, send the file/code to your team, and have them import it into their app.
-- **Pushing App Updates (GitHub Pages):**
-  1. Replace `index.html` in the repository folder with the updated build.
-  2. Commit and push to `main` via **GitHub Desktop**.
-  3. GitHub Pages publishes the update automatically (usually within a minute). Existing `localStorage` plays on installed devices remain intact across code updates.
+* **JSON Backup & Sharing**
+  * Export your entire custom playbook to a `.json` file for backup or sharing with assistant coaches, and import playbooks anytime.
 
 ---
 
-## Troubleshooting & Notes
+## 🚀 Quick Start
 
-- **404 on GitHub Pages:** Confirm `index.html` is at the root of the repository (not nested inside a duplicate subfolder) and **Settings → Pages** is set to deploy from the `main` branch at `/ (root)`.
-- **Touch Offset on Mobile:** If taps feel slightly shifted while drawing or selecting on a phone or tablet, adjust the **Finger Offset** setting inside **Settings (⚙️)**.
+1. **Open the App:** Double-click `index.html` in any modern web browser (Chrome, Safari, Edge, Firefox)—no installation, server, or internet connection required.
+2. **Load or Build a Play:**
+   * Open **My Plays** to explore built-in sample plays or click **+ New Play** to start from a clean formation.
+   * Drag players into their starting spots for **Step 1**, add movement arrows, and write coaching notes.
+3. **Add Steps & Animate:** Click **+ Add Step** to build the next phase of the action, then press **Play** (or `Spacebar`) to watch the play run.
+4. **Save & Export:** Click **Save** to store your play locally in your browser, or open **Card** to export a PNG or print a play sheet.
+
+---
+
+## ⌨️ Keyboard Shortcuts
+
+| Key | Action |
+| :--- | :--- |
+| `Space` | Play / Pause animation |
+| `←` / `→` | Previous / Next step |
+| `1` – `7` | Switch active drawing tool |
+| `Ctrl/Cmd + Z` | Undo last drawing annotation |
+
+---
+
+## 📁 Project Structure
+
+```text
+courtvision/
+├── index.html   # Complete standalone application (HTML, CSS, and Canvas engine)
+└── README.md    # Documentation & usage guide
+```
+
+---
+
+## 💾 Data & Privacy
+
+All plays and roster settings are saved locally in your browser via `localStorage`. Nothing is uploaded to external servers—use the **Export JSON** feature in **My Plays** to back up or transfer your playbook between devices.
